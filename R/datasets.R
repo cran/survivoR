@@ -35,7 +35,13 @@
 #'
 #' @import tidyr
 #'
-#' @source \url{https://en.wikipedia.org/wiki/Survivor_(American_TV_series)}  \url{https://survivor.fandom.com/wiki/Main_Page}
+#' @details
+#' \url{https://survivorstatsdb.com}
+#'
+#'
+#' @source
+#' \url{https://en.wikipedia.org/wiki/Survivor_(American_TV_series)}
+#' \url{https://survivor.fandom.com/wiki/Main_Page}
 "season_summary"
 
 #' Castaways
@@ -75,6 +81,9 @@
 #'
 #' @import tidyr
 #'
+#' @details
+#' \url{https://survivorstatsdb.com}
+#'
 #' @source
 #' \url{https://en.wikipedia.org/wiki/Survivor_(American_TV_series)};
 #' \url{https://survivor.fandom.com/wiki/Main_Page};
@@ -107,6 +116,9 @@
 #' }
 #'
 #' @import tidyr
+#'
+#' @details
+#' \url{https://survivorstatsdb.com}
 #'
 #' @source
 #' \url{https://en.wikipedia.org/wiki/Survivor_(American_TV_series)};
@@ -152,6 +164,7 @@
 #'
 #' @details Race and ethnicity data is included if known and can point to a source, rather than making an assumption
 #' about an individual.
+#' \url{https://survivorstatsdb.com}
 #'
 #' \code{poc} has been deprecated and replaced with \code{bipoc} which is now logical and only for the US. \code{bipoc} is
 #' \code{TRUE} if any of \code{african}, \code{asian}, \code{latin_american}, or \code{native_american} is \code{TRUE}.
@@ -223,6 +236,9 @@
 #'   \item{\code{voted_out_id}}{ID of the castaway voted_out}
 #'   \item{\code{sog_id}}{Stage of game ID for joining to \code{boot_mapping} and \code{challenge_results}}
 #'   \item{\code{challenge_id}}{Primary key to the \code{challenge_description} data set which contains features of the challenge. The helps map the immunity challenge which result in the tribal.}
+#'   \item{\code{vote_spelling}}{The spelling on the parchment}
+#'   \item{\code{vote_annotations}}{The annotations on the parchment}
+#'   \item{\code{vote_images}}{The images on the parchment}
 #' }
 #' @details This data frame contains a complete history of votes cast across all seasons of Survivor. While there are consistent
 #' events across the seasons there are some unique events such as the 'mutiny' in Survivor: Cook Islands (season 13)
@@ -258,6 +274,9 @@
 #' fire challenge or countback (in the early days of survivor). In these cases \code{vote} is recorded as the colour of the
 #' rock drawn, result of the fire challenge or 'countback'.
 #'
+#' @details
+#' \url{https://survivorstatsdb.com}
+#'
 #' @source \url{https://en.wikipedia.org/wiki/Survivor_(American_TV_series)}
 #' @examples
 #' # The number of times Tony voted for each castaway in Survivor: Winners at War
@@ -284,6 +303,10 @@
 #'   \item{\code{tribe_status}}{Tribe status e.g. original, swapped or merged. In the instance where a tribe is formed at the swap by
 #'   splitting 2 tribes into 3, the 3rd tribe will be labelled 'swapped'}
 #' }
+#'
+#' @details
+#' \url{https://survivorstatsdb.com}
+#'
 #' @source \url{https://survivor.fandom.com/wiki/Tribe}
 #' @examples
 #' library(ggplot2)
@@ -312,27 +335,6 @@
 #'   facet_wrap(~season, scales = "free_y")
 "tribe_colours"
 
-#' Viewers
-#'
-#' A dataset containing the viewer history for each season and episode
-#'
-#' @format This data frame contains the following columns:
-#' \describe{
-#'   \item{\code{version}}{Country code for the version of the show}
-#'   \item{\code{version_season}}{Version season key}
-#'   \item{\code{season}}{Season number}
-#'   \item{\code{episode_number_overall}}{The cumulative episode number}
-#'   \item{\code{episode}}{Episode number for the season}
-#'   \item{\code{episode_title}}{Episode title}
-#'   \item{\code{episode_label}}{A standardised episode label}
-#'   \item{\code{episode_date}}{Date the episode aired}
-#'   \item{\code{episode_length}}{Episode length in minutes}
-#'   \item{\code{viewers}}{Number of viewers (millions) who tuned in}
-#'   \item{\code{imdb_rating}}{IMDb rating for the episode on a scale of 0-10}
-#'   \item{\code{n_ratings}}{The number of ratings submitted to IMDb}
-#' }
-#' @source \url{https://en.wikipedia.org/wiki/Survivor_(American_TV_series)}
-"viewers"
 
 #' Episodes
 #'
@@ -354,22 +356,40 @@
 #'   \item{\code{n_ratings}}{The number of ratings submitted to IMDb}
 #'   \item{\code{episode_summary}}{Description of the episode from wikipedia}
 #' }
+#'
+#' @details
+#' \url{https://survivorstatsdb.com}
+#'
 #' @source \url{https://en.wikipedia.org/wiki/Survivor_(American_TV_series)}
 "episodes"
 
-#' Season palettes
+
+#' Viewers
 #'
-#' A dataset containing palettes generated from the season logos
+#' A dataset containing details for each episode
 #'
-#' @format This nested data frame contains the following columns:
+#' @format This data frame contains the following columns:
 #' \describe{
 #'   \item{\code{version}}{Country code for the version of the show}
 #'   \item{\code{version_season}}{Version season key}
-#'   \item{\code{season}}{The season number}
-#'   \item{\code{palette}}{The season palette}
+#'   \item{\code{season}}{Season number}
+#'   \item{\code{episode_number_overall}}{The cumulative episode number}
+#'   \item{\code{episode}}{Episode number for the season}
+#'   \item{\code{episode_title}}{Episode title}
+#'   \item{\code{episode_label}}{A standardised episode label}
+#'   \item{\code{episode_date}}{Date the episode aired}
+#'   \item{\code{episode_length}}{Episode length in minutes}
+#'   \item{\code{viewers}}{Number of viewers (millions) who tuned in}
+#'   \item{\code{imdb_rating}}{IMDb rating for the episode on a scale of 0-10}
+#'   \item{\code{n_ratings}}{The number of ratings submitted to IMDb}
 #' }
+#'
+#' @details
+#' \url{https://survivorstatsdb.com}
+#'
 #' @source \url{https://en.wikipedia.org/wiki/Survivor_(American_TV_series)}
-"season_palettes"
+"viewers"
+
 
 #' Challenge Results
 #'
@@ -408,7 +428,13 @@
 #'   \item{\code{won_duel}}{1 if the player won the duel, 0 otherwise}
 #' }
 #'
-#' @source \url{https://en.wikipedia.org/wiki/Survivor_(American_TV_series)}  \url{https://survivor.fandom.com/wiki/Main_Page}
+#' @details
+#' \url{https://survivorstatsdb.com}
+#'
+#' @source
+#' \url{https://en.wikipedia.org/wiki/Survivor_(American_TV_series)}
+#' \url{https://survivor.fandom.com/wiki/Main_Page}
+#'
 #' @examples
 #' library(dplyr)
 #' library(tidyr)
@@ -494,7 +520,12 @@
 #'
 #' For updated data please see the git version.
 #'
-#' @source \url{https://survivor.fandom.com/wiki/Category:Challenges}  \url{https://survivor.fandom.com/wiki/Main_Page}
+#' \url{https://survivorstatsdb.com}
+#'
+#' @source
+#' \url{https://survivor.fandom.com/wiki/Category:Challenges}
+#' \url{https://survivor.fandom.com/wiki/Main_Page}
+#'
 #' @examples
 #' library(dplyr)
 #' library(tidyr)
@@ -526,7 +557,11 @@
 #' is useful for observing the changes in tribe make either due to castaways being voted
 #' off the island, tribe swaps, who is on Redemption Island and Edge of Extinction.
 #'
-#' @source \url{https://en.wikipedia.org/wiki/Survivor_(American_TV_series)}  \url{https://survivor.fandom.com/wiki/Main_Page}
+#' \url{https://survivorstatsdb.com}
+#'
+#' @source
+#' \url{https://en.wikipedia.org/wiki/Survivor_(American_TV_series)}
+#' \url{https://survivor.fandom.com/wiki/Main_Page}
 "tribe_mapping"
 
 #' Boot mapping
@@ -557,7 +592,12 @@
 #'   is on Redemption Island or Edge of Extinction.}
 #' }
 #'
-#' @source \url{https://en.wikipedia.org/wiki/Survivor_(American_TV_series)}  \url{https://survivor.fandom.com/wiki/Main_Page}
+#' @details
+#' \url{https://survivorstatsdb.com}
+#'
+#' @source
+#' \url{https://en.wikipedia.org/wiki/Survivor_(American_TV_series)}
+#' \url{https://survivor.fandom.com/wiki/Main_Page}
 "boot_mapping"
 
 #' Confessionals
@@ -579,6 +619,7 @@
 #'   \item{\code{exp_time}}{The expected confessional time. See details.}
 #'   \item{\code{index_count}}{The proportional difference between the observed and expected count.}
 #'   \item{\code{index_time}}{The proportional difference between the observed and expected time.}
+#'   \item{\code{time_modeled}}{If \code{confessional_time} has been modeled then \code{time_modeled} is \code{TRUE}. If \code{confessional_time} is actual recorded time then \code{time_modeled} is \code{FALSE}.}
 #' }
 #'
 #' @details Confessional data has been counted by contributors of the survivoR R package and consolidated
@@ -599,6 +640,8 @@
 #' that received more or fewer than expected.
 #'
 #' If you also count confessionals, please get in touch and I'll add them into the package.
+#'
+#' \url{https://survivorstatsdb.com}
 "confessionals"
 
 #' Advantage Movement
@@ -625,6 +668,10 @@
 #'   \item{\code{votes_nullified}}{In the case of hidden immunity idols this is the count of how many votes were nullified when played}
 #'   \item{\code{sog_id}}{Stage of game ID for joining to \code{vote_history} and \code{challenge_results}}
 #' }
+#'
+#' @details
+#' \url{https://survivorstatsdb.com}
+#'
 "advantage_movement"
 
 #' Advantage Details
@@ -647,46 +694,11 @@
 #' given an ID. The second or subsequent parts are given the same ID with a trailing letter. For example in season 40
 #' Denise found an idol that was split (USHI4002). Later she found the other half (USHI4002b). When played the second half is
 #' considered to have 'absorbed' into the first idol. The first idol found is always considered the primary idol.
+#'
+#' \url{https://survivorstatsdb.com}
+#'
 "advantage_details"
 
-#' Screen Time
-#'
-#' A dataset summarising the screen time of contestants on the TV show Survivor.
-#' Currently only contains Season 1-4 and 42.
-#'
-#' @format This data frame contains the following columns:
-#' \describe{
-#'   \item{\code{version_season}}{Version season key}
-#'   \item{\code{episode}}{Episode number}
-#'   \item{\code{castaway_id}}{ID of the castaway (primary key). Also includes
-#'   two special IDs of host (i.e. Jeff Probst) or unknown (the image detection
-#'   couldn't identify the face with sufficient accuracy)}
-#'   \item{\code{screen_time}}{Estimated screen time for the individual in seconds.}
-#' }
-#'
-#' @details Individuals' screen time is calculated, at a high-level, via the following process:
-#'
-#' \enumerate{
-#'    \item Frames are sampled from episodes on a 1 second time interval
-#'    \item MTCNN detects the human faces within each frame
-#'    \item VGGFace2 converts each detected face into a 512d vector space
-#'    \item A training set of labelled images (1 for each contestant + 3 for
-#'    Jeff Probst) is processed in the same way to determine where they sit in
-#'    the vector space.
-#'    TODO: This could be made more accurate by increasing the number of training
-#'    images per contestant.
-#'    \item The Euclidean distance is calculated for the faces detected in the frame
-#'    to each of the contestants in the season (+Jeff). If the minimum distance is
-#'    greater than 1.2 the face is labelled as "unknown".
-#'    TODO: Review how robust this distance cutoff truly is - currently based on
-#'    manual review of Season 42.
-#'    \item A multi-class SVM is trained on the training set to label faces. For
-#'    any face not identified as "unknown", the vector embedding is run into this
-#'    model and a label is generated.
-#'    \item All labelled faces are aggregated together, with an assumption of 1
-#'    full second of screen time each time a face is seen.
-#' }
-"screen_time"
 
 #' Survivor Auction
 #'
@@ -709,6 +721,9 @@
 #'   \item{\code{currency}}{Currency}
 #'   \item{\code{total}}{Total amount either given to or found by the castaway}
 #' }
+#'
+#' @details
+#' \url{https://survivorstatsdb.com}
 #'
 #' @source  \url{https://survivor.fandom.com/wiki/Main_Page}
 "survivor_auction"
@@ -750,6 +765,8 @@
 #' 5. Bad item: The not good item, typically one of the covered items. Whether or not it's actually bad is subjective, but where someone
 #' is hoping for pizza and gets bat soup I consider it a bad item.
 #'
+#' \url{https://survivorstatsdb.com}
+#'
 #' @source  \url{https://survivor.fandom.com/wiki/Main_Page}
 "auction_details"
 
@@ -779,6 +796,9 @@
 #'   \item{\code{won}}{Challenges won}
 #'   \item{\code{sog_id}}{Stage of game id}
 #' }
+#'
+#' @details
+#' \url{https://survivorstatsdb.com}
 #'
 #' @source \url{https://en.wikipedia.org/wiki/Survivor_(American_TV_series)} \url{https://survivor.fandom.com/wiki/Main_Page}
 #' @examples
@@ -852,6 +872,19 @@
 #'   \item{\code{p_score_jury}}{Scaled jury score - min max bewtween 0 and 1}
 #'   \item{\code{r_score_result}}{Result score}
 #'   \item{\code{p_score_result}}{Scaled result score - min max bewtween 0 and 1}
+#'   \item{\code{p_score_read}}{Scaled read score - min max bewtween 0 and 1}
+#'   \item{\code{p_score_survivability}}{Scaled survivability score - min max bewtween 0 and 1}
+#'   \item{\code{p_threat_challenge}}{Scaled challenge threat score - min max bewtween 0 and 1}
+#'   \item{\code{p_threat_level}}{Scaled threat level score - min max bewtween 0 and 1}
+#'   \item{\code{p_threat_strategic}}{Scaled strategic threat score - min max bewtween 0 and 1}
+#'   \item{\code{r_score_db_votes}}{User votes score}
+#'   \item{\code{r_score_read}}{Read score}
+#'   \item{\code{r_score_survivability}}{Survivoability score}
+#'   \item{\code{score_read}}{Read score}
+#'   \item{\code{score_survivability}}{Survivability sccore}
+#'   \item{\code{threat_level}}{Threat level}
+#'   \item{\code{threat_level_cat}}{Threat level category}
+#'   \item{\code{threat_level_rank}}{Threat level rank}
 #' }
 #'
 #' @details
@@ -859,6 +892,7 @@
 #' The difference between the `r_` and `p_` sores is the `r_` is the raw score which is the residual assuming equal probability. Higher the better.
 #' `p_` is the residual converted to a probability.
 #'
+#' \url{https://survivorstatsdb.com}
 #'
 "castaway_scores"
 
@@ -883,6 +917,9 @@
 #'   \item{\code{event}}{The event that occured e.g. risked vote, lost vote}
 #' }
 #'
+#' @details
+#' \url{https://survivorstatsdb.com}
+#'
 "journeys"
 
 
@@ -902,8 +939,39 @@
 #'   \item{\code{castaway_id}}{Castaway ID}
 #'   \item{\code{castaway}}{Castaway}
 #'   \item{\code{advantage_id}}{The `advantage_id` key to map to the other `advantage_*` tables}
-#'   \item{\code{final_n}}{FInal n players}
+#'   \item{\code{final_n}}{Final n players}
 #'   \item{\code{holding}}{1 if the player is holding the advantage at this stage of the game}
 #' }
 #'
+#' @details
+#' \url{https://survivorstatsdb.com}
+#'
 "advantage_timeline"
+
+
+#' Loved ones
+#'
+#' Data on all loved ones. US only.
+#'
+#' @format This data frame contains the following columns:
+#' \describe{
+#'   \item{\code{version}}{Country code for the version of the show}
+#'   \item{\code{season}}{The season number}
+#'   \item{\code{version_season}}{Version season key}
+#'   \item{\code{episode}}{Episode}
+#'   \item{\code{sog_id}}{Stage of game ID}
+#'   \item{\code{challenge_id}}{Challenge ID}
+#'   \item{\code{castaway_id}}{Castaway ID}
+#'   \item{\code{castaway}}{Castaway}
+#'   \item{\code{loved_one_name}}{Name of the castaways loved one}
+#'   \item{\code{loved_one_relationship}}{Relationship to the castaway}
+#'   \item{\code{participated}}{If they participated in the challenge or not}
+#' }
+#'
+#' @details
+#'
+#' A blank entry means teh castaway was in the game but didn't get to see their loved one.
+#'
+#' \url{https://survivorstatsdb.com}
+#'
+"loved_ones"

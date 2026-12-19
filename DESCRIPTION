@@ -1,7 +1,7 @@
 Package: survivoR
 Type: Package
 Title: Data from all Seasons of Survivor (US) TV Series in Tidy Format
-Version: 2.3.12
+Version: 2.4.1
 Authors@R: 
   c(person(given = "Daniel",
          family = "Oehm",
@@ -28,9 +28,9 @@ LazyData: true
 RoxygenNote: 7.3.2
 Config/testthat/edition: 3
 NeedsCompilation: no
-Packaged: 2026-05-26 20:33:33 UTC; danie
+Packaged: 2026-12-19 10:58:57 UTC; danie
 Author: Daniel Oehm [aut, cre],
   Carly Levitz [ctb]
 Maintainer: Daniel Oehm <danieloehm@gmail.com>
 Repository: CRAN
-Date/Publication: 2026-05-26 20:50:02 UTC
+Date/Publication: 2026-12-19 11:40:02 UTC

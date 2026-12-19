@@ -32,6 +32,9 @@ Helps to identify successful boots}
 \item{\code{voted_out_id}}{ID of the castaway voted_out}
 \item{\code{sog_id}}{Stage of game ID for joining to \code{boot_mapping} and \code{challenge_results}}
 \item{\code{challenge_id}}{Primary key to the \code{challenge_description} data set which contains features of the challenge. The helps map the immunity challenge which result in the tribal.}
+\item{\code{vote_spelling}}{The spelling on the parchment}
+\item{\code{vote_annotations}}{The annotations on the parchment}
+\item{\code{vote_images}}{The images on the parchment}
 }
 }
 \source{
@@ -77,6 +80,8 @@ instance. The re-vote is recorded with \code{vote_order = 2} to indicate this is
 the case of a second tie \code{voted_out} is recorded as \code{tie2}. The third step is either a draw of rocks,
 fire challenge or countback (in the early days of survivor). In these cases \code{vote} is recorded as the colour of the
 rock drawn, result of the fire challenge or 'countback'.
+
+\url{https://survivorstatsdb.com}
 }
 \examples{
 # The number of times Tony voted for each castaway in Survivor: Winners at War

@@ -31,4 +31,7 @@ episodes
 \description{
 A dataset containing details for each episode
 }
+\details{
+\url{https://survivorstatsdb.com}
+}
 \keyword{datasets}

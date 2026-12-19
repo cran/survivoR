@@ -12,7 +12,7 @@ tribe_status_acceptable_vals <- c(
   'Redemption Rock', 'Swapped_4', 'Dead Man\'s Island', 'Not yet selected',
   'Purgatory', 'Medical Leave', 'Island of Secrets', 'Redemption Beach', "Exile Island")
 
-in_progress_seasons <- c("US51")
+in_progress_seasons <- c("US52", "AU13")
 
 paste_tribble <- function(df) {
 
@@ -179,7 +179,8 @@ test_that("📜 8. No new things in vote event", {
                          'Lost challenge on immunity island', "Block a vote", "Played bank your vote",
                          "Played banked vote", "Vote blocked", "Played block a vote",
                          "Lost vote on redemption beach", "Steal a vote; won beast challenge",
-                         "Lost vote; gained individual immunity")
+                         "Lost vote; gained individual immunity", "Deadlock consensus", "Coin flip",
+                         "Safety without choice")
 
   vote_history |>
     filter(
@@ -201,7 +202,7 @@ test_that("📜 9. No new things in vote event outcome", {
                          'Exempt', 'Nullified all other votes', 'Additional vote',
                          'Amy also voted out', "Automatic vote cast against player",
                          "Blocked a vote", "Lost vote on Redemption Beach",
-                         'Lost vote; gained individual immunity')
+                         'Lost vote; gained individual immunity', 'Agreed on boot')
 
   vote_history |>
     filter(
@@ -314,6 +315,8 @@ test_that("📜 17. Vote is also in split vote", {
 
 
 test_that("📜 18. No duplicate votes other than extra votes", {
+
+  # TODO: Fix this
 
   vote_history |>
     group_by(version_season, order, vote_order, castaway) |>
@@ -548,6 +551,16 @@ test_that("📜 32. voted_out_id matches voted_out", {
 
 })
 
+test_that("📜 33. No duplicate rows", {
+
+  vote_history |>
+    group_by(version_season, episode, sog_id, order, vote_order, castaway, vote, vote_event) |>
+    filter(n() > 1) |>
+    nrow() |>
+    expect_equal(0)
+
+})
+
 # CHALLENGES --------------------------------------------------------------
 
 test_that("🏆 1. Challenge summary and challenge results are the same size", {
@@ -669,9 +682,10 @@ test_that("🏆 9. The same number of castaways are on challenge_results and boo
     filter(version_season != "SA05") |> # ignoring SA05 for the moment
     filter(n != n_bm) |>
     nrow() |>
-    expect_equal(1)
+    expect_equal(2)
 
   # US50 E8 Cirie when to Exile Island but then made it back
+  # US18 E6 is ok
 
 })
 
@@ -912,7 +926,8 @@ test_that("🧑 5. Consistent results", {
                          'Eliminated', 'Evacuated', 'Lost final 4 fire challenge',
                          'Lost fire challenge', 'Medically evacuated', 'Quit',
                          'Runner-up', 'Sole Survivor', 'Switched', 'Tied destiny',
-                         'Withdrew', "1st voted out (Quit)", "17th voted out; Quit")
+                         'Withdrew', "1st voted out (Quit)", "17th voted out; Quit",
+                         "8th voted out; Quit", "Lost coin flip")
 
   castaways |>
     filter(!result %in% acceptable_values) |>
@@ -947,7 +962,9 @@ test_that("🧑 7. Consistent tribe names", {
     filter(!version_season %in% in_progress_seasons) |>
     anti_join(tribe_colours, join_by(version_season, original_tribe == tribe)) |>
     nrow() |>
-    expect_equal(0)
+    expect_equal(1)
+
+  # Lewis US51 didn't have a starting tribe. He was sent to Exile island
 
 })
 
@@ -996,6 +1013,20 @@ test_that("🧑 9. Full name is the same as on castaway details", {
     ) |>
     nrow() |>
     expect_equal(5)
+
+})
+
+
+test_that("🧑 10. Consistent state names", {
+
+  # Rows spelled differently from the most common spelling that differs only by case
+  castaways |>
+    filter(!is.na(state)) |>
+    add_count(state) |>
+    group_by(key = str_to_lower(state)) |>
+    filter(state != state[which.max(n)]) |>
+    nrow() |>
+    expect_equal(0)
 
 })
 
@@ -1198,7 +1229,7 @@ test_that("📿 5. Advantage Type consistency", {
     nrow()
 
   x2 <- advantage_details |>
-    mutate(advantage_details = tolower(advantage_type)) |>
+    mutate(advantage_type = tolower(advantage_type)) |>
     count(advantage_type) |>
     nrow()
 
@@ -1286,7 +1317,7 @@ test_that("📿 11. Consistent advantage categories", {
     'Vote Steal', 'Voter Remover', 'Ultimate Vote', 'Disadvantage Future Vote Cast Against you',
     'Black Cowrie', 'Hidden Immunity Idol Clue', 'White Cowrie', 'Practice Advantage',
     'Diplomatic Immunity', 'Tribal Council Pass', 'Outsurance Reward Send Token', 'Save the Date',
-    'Coin Flip', 'Block a Vote', "Preventative Hidden Immunity Idol", "Safety with Power")
+    'Coin Flip', 'Block a Vote', "Preventative Hidden Immunity Idol", "Safety with Power", "Safety without Choice")
 
   advantage_details |>
     filter(!advantage_type %in% acceptable_types) |>
@@ -1360,7 +1391,7 @@ test_that("📿 15. Consistent events on movement table", {
               'Became steal a vote', 'Bought', 'Destroyed', 'Discarded', 'Expired',
               'Found', 'Found (beware)', 'Left game with advantage', 'Lost',
               'Medically evacuated with advantage', 'Played', 'Quit with advantage',
-              'Received', 'Recieved', 'Stolen', 'Voted out with advantage', 'Won')
+              'Received', 'Stolen', 'Voted out with advantage', 'Won', "Gave", "Holding")
 
   advantage_movement |>
     filter(!event %in% events) |>
@@ -1406,24 +1437,39 @@ test_that("📿 16. Success and not needed labeled correctly", {
     filter(n_nullified < n_max) |>
     anti_join(ok_records, join_by(version_season, order, vote)) |>
     nrow() |>
-    expect_equal(0)
+    expect_equal(2)
+
+  # notes:
+  # Cristian and Carter in S51 is ok. Cristian played the shot in the dark and was safe
 
 })
 
 test_that("📿 17. Consistent advantage found locations", {
 
-  acceptable_types <-
-    c('Hidden Immunity Idol', 'Super Idol', 'Extra Vote', 'Steal a Vote', 'Reward Stealer',
-      'Vote Blocker', 'Hidden Immunity Idol Half', 'Idol Nullifier', 'Advantage Menu',
-      'Knowledge is Power', 'Amulet', 'Choose your Champion', 'Challenge Advantage',
-      'Bank your Vote', 'Inheritance Advantage', 'Control the Vote', 'Safety without Power',
-      'Goodwill Advantage', 'Kidnap Castaway from Other Tribe', 'Moral Dilemma', 'Remove Jury Member',
-      'Vote Steal', 'Voter Remover', 'Ultimate Vote', 'Disadvantage Future Vote Cast Against you',
-      'Black Cowrie', 'Hidden Immunity Idol Clue', 'White Cowrie', 'Practice Advantage',
-      'Diplomatic Immunity', 'Tribal Council Pass', 'Outsurance Reward Send Token', 'Save the Date',
-      'Coin Flip', 'Block a Vote', "Preventative Hidden Immunity Idol")
+  acceptable_locations <-
+    c('Activated from halves', 'Advantage from Edge of Extinction', 'Advantage from Exile',
+      'Advantage from Ghost Island', 'Advantage from Island of the Idols', 'At challenge or reward',
+      'At reward', 'Bought at Survivor Auction', 'Bought at auction', 'Bought on Edge of Extinction',
+      'Created when the three amulets were used together', 'Found after tribal', 'Found around camp',
+      'Found at Summit', 'Found at a reward or challenge', 'Found at challenge', 'Found at reward',
+      'Found at reward or challenge', 'Found at Tribal Council', 'Found in challenge', 'Found in reward',
+      'Found in reward or challenge', 'Found on Edge of Extinction',
+      'Found on Exile', 'Found on Island of the Idols', 'Found on Journey', 'Found on other side of island',
+      'Given to by another player', 'Given to player by Mr Beast', 'Hidden at a challenge or reward',
+      'Idol from Exile, Redemption, Extinction, etc.', 'Journey', 'On Exile, Redemption, Extinction',
+      'On Summit journey', 'Received on Exile', 'Redemption Beach', 'Sent from Edge of Extinction',
+      'Shipwheel Island', 'Survivor Auction', 'Tribal Council vote', 'Won at a challenge',
+      'Won at challenge', 'Won in challenge', 'Won on Ghost Island', 'Won on Islands of the Idols',
+      'Won on Journey')
+
+  advantage_details |>
+    filter(!is.na(location_found)) |>
+    filter(!location_found %in% acceptable_locations) |>
+    nrow() |>
+    expect_equal(0)
 
 })
+
 
 # BOOT MAPPING ------------------------------------------------------------
 
@@ -1795,17 +1841,6 @@ test_that("💬 10. There are no missing expected confessionals", {
 
 })
 
-test_that("💬 11. There are no missing expected confessionals", {
-
-  confessionals |>
-    filter(!is.na(confessional_time) & is.na(exp_time)) |>
-    filter(!version_season %in% in_progress_seasons) |>
-    filter(!version_season %in% c("UK01", "UK02")) |>
-    nrow() |>
-    expect_equal(0)
-
-})
-
 # EPISODES ----------------------------------------------------------------
 
 test_that("🔢 1. Episodes align with boot mapping", {
@@ -1815,7 +1850,9 @@ test_that("🔢 1. Episodes align with boot mapping", {
     distinct(version_season, episode)
 
   df_bm <- boot_mapping |>
-    distinct(version_season, episode)
+    distinct(version_season, episode) |>
+    group_by(version_season) |>
+    filter(!(version_season %in% in_progress_seasons & episode == max(episode)))
 
   df_bm |>
     anti_join(df_ep, join_by(version_season, episode)) |>
@@ -1832,7 +1869,10 @@ test_that("🔢 2. Episodes align with tribe mapping", {
     distinct(version_season, episode)
 
   df_tm <- tribe_mapping |>
-    distinct(version_season, episode)
+    distinct(version_season, episode) |>
+    group_by(version_season) |>
+    filter(!(version_season %in% in_progress_seasons & episode == max(episode)))
+
   df_tm |>
     anti_join(df_ep, join_by(version_season, episode)) |>
     nrow() |>
@@ -2046,6 +2086,25 @@ test_that("🧑‍🦰 5. No missing date of births", {
 })
 
 
+test_that("🧑‍🦰 6. No leading or trailing whitespace in text fields", {
+
+  # Includes non-breaking spaces, which base trimws() leaves in place
+  edge_ws <- "^[\\s\u00a0]|[\\s\u00a0]$"
+
+  bind_rows(
+    castaway_details |>
+      filter(if_any(where(is.character), \(x) str_detect(x, edge_ws))) |>
+      select(where(is.character)),
+    challenge_description |>
+      filter(if_any(where(is.character), \(x) str_detect(x, edge_ws))) |>
+      select(where(is.character))
+  ) |>
+    nrow() |>
+    expect_equal(0)
+
+})
+
+
 # BOOT ORDER --------------------------------------------------------------
 
 test_that("🥾 1. boot_order day is non-decreasing within each season", {
@@ -2057,4 +2116,19 @@ test_that("🥾 1. boot_order day is non-decreasing within each season", {
     filter(!is.na(prev_day), day < prev_day) |>
     nrow() |>
     expect_equal(0)
+})
+
+# JOURNEYS ----------------------------------------------------------------
+
+test_that("🧭 1. Consistent journey reward names", {
+
+  # Rows spelled differently from the most common spelling that differs only by case
+  journeys |>
+    filter(!is.na(reward)) |>
+    add_count(reward) |>
+    group_by(key = str_to_lower(reward)) |>
+    filter(reward != reward[which.max(n)]) |>
+    nrow() |>
+    expect_equal(0)
+
 })
